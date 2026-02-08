@@ -1,0 +1,7 @@
+const { registerPhpEndpoint, ok } = require('./_helpers');
+
+module.exports = function register(app) {
+  registerPhpEndpoint(app, 'get_vm_list.php', (req, res) => {
+    ok(res, { endpoint: 'get_vm_list.php', method: req.method, query: req.query, body: req.body });
+  });
+};
